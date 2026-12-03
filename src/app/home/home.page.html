@@ -1,20 +1,110 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Cursos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <form [formGroup]="cursoForm" (ngSubmit)="guardarCurso()">
+
+    <ion-list lines="full">
+
+      <!-- Nombre del curso -->
+
+      <ion-item>
+        <ion-input
+          label="Nombre del curso"
+          labelPlacement="floating"
+          type="text"
+          formControlName="nombreCurso"
+          placeholder="Ej. Desarrollo Web">
+        </ion-input>
+      </ion-item>
+
+      <ion-note
+        color="danger"
+        class="ion-padding-start"
+        *ngIf="cursoForm.get('nombreCurso')?.touched &&
+               cursoForm.get('nombreCurso')?.invalid">
+        El nombre debe tener mínimo 5 caracteres.
+      </ion-note>
+
+      <!-- Instructor -->
+
+      <ion-item>
+        <ion-input
+          label="Instructor"
+          labelPlacement="floating"
+          type="text"
+          formControlName="instructor"
+          placeholder="Ej. Carlos Pérez">
+        </ion-input>
+      </ion-item>
+
+      <ion-note
+        color="danger"
+        class="ion-padding-start"
+        *ngIf="cursoForm.get('instructor')?.touched &&
+               cursoForm.get('instructor')?.invalid">
+        El instructor es obligatorio.
+      </ion-note>
+
+      <!-- Duración -->
+
+      <ion-item>
+        <ion-input
+          label="Duración en horas"
+          labelPlacement="floating"
+          type="number"
+          formControlName="duracion"
+          placeholder="Ej. 10">
+        </ion-input>
+      </ion-item>
+
+      <ion-note
+        color="danger"
+        class="ion-padding-start"
+        *ngIf="cursoForm.get('duracion')?.touched &&
+               cursoForm.get('duracion')?.invalid">
+        La duración debe ser mayor a 5 horas.
+      </ion-note>
+
+      <!-- Cupos disponibles -->
+
+      <ion-item>
+        <ion-input
+          label="Cupos disponibles"
+          labelPlacement="floating"
+          type="number"
+          min="1"
+          step="1"
+          inputmode="numeric"
+          formControlName="cupos"
+          (keydown)="bloquearCaracteresCupos($event)"
+          placeholder="Ej. 25">
+        </ion-input>
+      </ion-item>
+
+      <ion-note
+        color="danger"
+        class="ion-padding-start"
+        *ngIf="cursoForm.get('cupos')?.touched &&
+               cursoForm.get('cupos')?.invalid">
+        Ingrese un número entero positivo.
+      </ion-note>
+
+    </ion-list>
+
+    <ion-button
+      expand="block"
+      type="submit"
+      class="ion-margin-top"
+      [disabled]="cursoForm.invalid">
+      Guardar
+    </ion-button>
+
+  </form>
+
 </ion-content>
