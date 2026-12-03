@@ -1,0 +1,7 @@
+{
+  "name": "registroCursosApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
